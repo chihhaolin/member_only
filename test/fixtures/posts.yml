@@ -1,0 +1,14 @@
+alice_first:
+  title: Alice's first post
+  body: Hello from Alice.
+  user: alice
+
+alice_second:
+  title: Alice's second post
+  body: Another secret thought.
+  user: alice
+
+bob_first:
+  title: Bob's debut
+  body: Bob says hi.
+  user: bob

@@ -1,0 +1,21 @@
+<h1>Posts</h1>
+
+<% if @posts.empty? %>
+  <p>還沒有人發文。</p>
+<% end %>
+
+<% @posts.each do |post| %>
+  <article>
+    <h2><%= post.title %></h2>
+    <p><%= simple_format(post.body) %></p>
+    <small>
+      <% if user_signed_in? %>
+        by <%= post.user.email %>
+      <% else %>
+        by 神祕會員
+      <% end %>
+      · <%= post.created_at.to_fs(:short) %>
+    </small>
+  </article>
+  <hr>
+<% end %>

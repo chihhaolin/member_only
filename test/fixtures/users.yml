@@ -1,0 +1,12 @@
+# Devise validatable requires email + encrypted_password.
+# We pre-hash a known password so tests can sign in via `sign_in users(:alice)`
+# or by POST /users/sign_in with password "password123".
+<% password_digest = Devise::Encryptor.digest(User, "password123") %>
+
+alice:
+  email: alice@example.com
+  encrypted_password: <%= password_digest %>
+
+bob:
+  email: bob@example.com
+  encrypted_password: <%= password_digest %>
